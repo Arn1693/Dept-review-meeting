@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kaizen 	Group — Department Review Meeting</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#DA1E28;--red-l:#FFF0F0;--red-m:#FFB3B3;
+  --dark:#1A1A2E;--dark2:#2D2D3F;--g700:#4A4A5C;--g600:#6B6B80;
+  --g400:#9B9BAA;--g200:#E8E8F0;--g100:#F4F4F8;--g50:#FAFAFC;
+  --green:#0E7E49;--green-l:#E6F4EE;
+  --amber:#B45309;--amber-l:#FEF3C7;
+  --blue:#1B4FD8;--blue-l:#EBF0FF;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 12px rgba(0,0,0,.10);
+  --shl:0 10px 30px rgba(0,0,0,.12);
+  --r:8px;--rl:12px;--rxl:16px;
+}
+body{font-family:'Inter',sans-serif;background:var(--g100);color:var(--dark2);min-height:100vh;font-size:14px;line-height:1.5}
+input,select,textarea,button{font-family:'Inter',sans-serif;font-size:13px}
+input,select,textarea{padding:9px 12px;border:1.5px solid var(--g200);border-radius:var(--r);color:var(--dark2);background:white;transition:border-color .15s,box-shadow .15s;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(218,30,40,.07)}
+input::placeholder,textarea::placeholder{color:var(--g400)}
+textarea{resize:vertical}
+button{cursor:pointer}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--dark);color:white;padding:0 24px;display:flex;align-items:center;gap:12px;height:52px;position:sticky;top:0;z-index:200;box-shadow:var(--shl)}
+.tb-logo{height:26px;filter:brightness(0) invert(1)}
+.tb-div{width:1px;height:26px;background:rgba(255,255,255,.18)}
+.tb-title{font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;color:rgba(255,255,255,.9)}
+.tb-sub{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.8px}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tb-sind{font-size:11px;color:rgba(255,255,255,.45);padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.btn{padding:7px 14px;border-radius:var(--r);border:none;cursor:pointer;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.btn-ghost{background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.14)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-red{background:var(--red);color:white}
+.btn-red:hover{background:#C01020}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--dark) 0%,#16213E 60%,var(--dark2) 100%);color:white;padding:24px 28px 0;border-bottom:4px solid var(--red)}
+.hero-inner{max-width:1200px;margin:0 auto}
+.hero-top{display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.hero-lc{background:white;border-radius:var(--rl);padding:9px 13px;flex-shrink:0}
+.hero-lc img{height:40px}
+.hero-tb h1{font-family:'Poppins',sans-serif;font-size:20px;font-weight:800;margin-bottom:2px}
+.hero-tb p{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:1.5px;text-transform:uppercase}
+.hero-tags{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.htag{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+.htag-r{background:var(--red);color:white}
+.htag-d{background:rgba(255,255,255,.1);color:rgba(255,255,255,.65)}
+.sbar{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.07)}
+.ss{padding:10px 18px;font-size:11px;color:rgba(255,255,255,.45);display:flex;flex-direction:column;gap:2px;border-right:1px solid rgba(255,255,255,.06);min-width:90px}
+.ss strong{color:white;font-size:14px;font-weight:700;font-family:'Poppins',sans-serif;line-height:1.1}
+.ss span{font-size:10px;letter-spacing:.2px}
+
+/* ── TABS ── */
+.tabbar{background:white;border-bottom:2px solid var(--g200);padding:0 28px;display:flex;overflow-x:auto;position:sticky;top:52px;z-index:190;box-shadow:var(--sh)}
+.tab{padding:13px 16px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:500;color:var(--g600);display:flex;align-items:center;gap:6px;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:color .15s}
+.tab:hover{color:var(--dark2)}
+.tab.act{color:var(--red);border-bottom-color:var(--red);font-weight:700}
+.tbadge{font-size:10px;padding:1px 7px;border-radius:10px;background:var(--g100);color:var(--g600);font-weight:700;min-width:20px;text-align:center}
+.tab.act .tbadge{background:var(--red-l);color:var(--red)}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1200px;margin:0 auto;padding:22px 28px 60px}
+.panel{display:none}.panel.act{display:block;animation:fi .18s ease}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+
+/* ── CARD ── */
+.card{background:white;border:1px solid var(--g200);border-radius:var(--rl);overflow:hidden;margin-bottom:14px;box-shadow:var(--sh)}
+.chdr{padding:12px 16px;border-bottom:1px solid var(--g200);background:var(--g50);display:flex;align-items:center;gap:9px}
+.chi{width:26px;height:26px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.chi.r{background:var(--red-l);color:var(--red)}
+.chi.g{background:var(--green-l);color:var(--green)}
+.chi.b{background:var(--blue-l);color:var(--blue)}
+.chi.a{background:var(--amber-l);color:var(--amber)}
+.chdr h3{font-size:13px;font-weight:700;color:var(--dark2)}
+.chdr .cs{font-size:11px;color:var(--g400);margin-left:4px}
+.cbody{padding:16px}
+
+/* ── FIELD ── */
+.fl{font-size:11px;font-weight:700;color:var(--g600);letter-spacing:.4px;text-transform:uppercase;display:block;margin-bottom:5px}
+
+/* ── SEGMENT ── */
+.seg{display:inline-flex;border:1.5px solid var(--g200);border-radius:var(--r);overflow:hidden;background:var(--g50)}
+.segl{padding:7px 14px;cursor:pointer;font-size:12px;font-weight:500;color:var(--g600);border-right:1px solid var(--g200);user-select:none;transition:all .15s}
+.segl:last-child{border-right:none}
+.segl input{display:none}
+.segl.sel{background:var(--red);color:white}
+
+/* ── PARTICIPANTS ── */
+.pthd{display:grid;grid-template-columns:32px 34px 1fr 1fr 1fr 72px;gap:8px;padding:8px 14px;background:var(--g50);border-bottom:1px solid var(--g200);font-size:10px;font-weight:700;color:var(--g400);letter-spacing:.7px;text-transform:uppercase}
+.prow{display:grid;grid-template-columns:32px 34px 1fr 1fr 1fr 72px;gap:8px;padding:9px 14px;border-bottom:1px solid var(--g100);align-items:center;transition:background .1s}
+.prow:hover{background:var(--g50)}
+.prow:last-child{border-bottom:none}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.ib{width:28px;height:28px;border-radius:6px;border:1px solid var(--g200);background:white;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:var(--g400);transition:all .15s}
+.ib:hover{background:var(--g100);color:var(--dark2)}
+.ib.del:hover{background:var(--red-l);color:var(--red);border-color:var(--red-m)}
+
+/* ── DISCUSSION POINTS ── */
+.dpt{border:1.5px solid var(--g200);border-radius:var(--rl);margin-bottom:10px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.dpt:hover{box-shadow:var(--sh)}
+.dpt.has{border-color:#C7D7FD;box-shadow:var(--sh)}
+.dpt-hdr{display:flex;align-items:center;gap:10px;padding:13px 16px;background:white}
+.dpt-num{min-width:28px;height:28px;border-radius:7px;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--g600);flex-shrink:0}
+.dpt-body{padding:14px 16px;background:var(--g50);border-top:1.5px solid var(--g200)}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dg .full{grid-column:1/-1}
+
+/* status pill */
+.sp-wrap{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.sp{padding:5px 14px;border-radius:20px;border:1.5px solid var(--g200);background:white;cursor:pointer;font-size:11px;font-weight:700;color:var(--g400);transition:all .15s;font-family:'Inter',sans-serif}
+.sp:hover{border-color:var(--g400)}
+.sp.op.s{border-color:var(--red);background:var(--red-l);color:var(--red)}
+.sp.ip.s{border-color:var(--amber);background:var(--amber-l);color:var(--amber)}
+.sp.dn.s{border-color:var(--green);background:var(--green-l);color:var(--green)}
+.sp.na.s{border-color:var(--g600);background:var(--g100);color:var(--g600)}
+
+/* badge */
+.bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}
+.bo{background:var(--red-l);color:var(--red)}
+.bi{background:var(--amber-l);color:var(--amber)}
+.bc{background:var(--green-l);color:var(--green)}
+.bn{background:var(--g100);color:var(--g600)}
+
+/* ── action btn ── */
+.abt{padding:6px 13px;border-radius:var(--r);border:1px solid var(--g200);background:white;cursor:pointer;font-size:12px;font-weight:600;color:var(--g600);display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.abt:hover{background:var(--g100);color:var(--dark2)}
+.abt.pr{background:var(--red);color:white;border-color:var(--red)}
+.abt.pr:hover{background:#C01020}
+.abt.gr{background:var(--green);color:white;border-color:var(--green)}
+
+/* ── PROGRESS BAR ── */
+.pbarwrap{background:white;border:1px solid var(--g200);border-radius:var(--rl);padding:13px 16px;margin-bottom:12px;display:flex;align-items:center;gap:16px}
+.pbtrack{flex:1;height:7px;background:var(--g100);border-radius:4px;overflow:hidden}
+.pbfill{height:100%;background:linear-gradient(90deg,var(--green),#16a34a);border-radius:4px;transition:width .4s}
+
+/* ── AUTOCOMPLETE ── */
+.ddw{position:relative}
+.dd{position:absolute;top:calc(100% + 4px);left:0;right:0;background:white;border:1.5px solid var(--g200);border-radius:var(--rl);box-shadow:0 12px 32px rgba(0,0,0,.14);z-index:600;max-height:240px;overflow-y:auto;display:none}
+.dd.open{display:block;animation:fi .12s ease}
+.dd-hdr{padding:7px 12px;font-size:10px;font-weight:700;color:var(--g400);letter-spacing:.7px;background:var(--g50);border-bottom:1px solid var(--g100);border-radius:10px 10px 0 0}
+.dd-item{padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--g100);display:flex;align-items:center;gap:10px;transition:background .1s}
+.dd-item:hover{background:var(--g50)}
+.dd-item:last-child{border-bottom:none}
+.dd-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.dd-empty{padding:12px;font-size:12px;color:var(--g400);text-align:center}
+
+/* ── DOCUMENT ── */
+.docwrap{background:white;border:1px solid var(--g200);border-radius:var(--rxl);overflow:hidden;box-shadow:var(--shm)}
+.doc-hdr{background:linear-gradient(135deg,var(--dark),var(--dark2));color:white;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid var(--red)}
+.doc-hdr-l{display:flex;align-items:center;gap:14px}
+.doc-hdr-logo{background:white;border-radius:var(--r);padding:7px 11px}
+.doc-hdr-logo img{height:34px}
+.doc-org{font-family:'Poppins',sans-serif;font-size:16px;font-weight:700}
+.doc-std{font-size:9px;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-top:2px}
+.doc-meta{text-align:right;font-size:10px;color:rgba(255,255,255,.55)}
+.doc-meta strong{color:white;display:block;font-size:12px;font-family:'Poppins',sans-serif;margin-top:2px}
+.doc-band{background:var(--g50);padding:12px 26px;border-bottom:1px solid var(--g200);text-align:center}
+.doc-band h2{font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;color:var(--dark2)}
+.doc-cnt{padding:18px 26px}
+.dsec{font-size:10px;font-weight:700;color:white;background:var(--dark2);padding:5px 11px;letter-spacing:.8px;text-transform:uppercase;margin:13px 0 0;border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;gap:6px}
+.dtbl{width:100%;border-collapse:collapse;font-size:12px}
+.dtbl th{background:var(--dark2);color:white;padding:6px 9px;font-size:10px;font-weight:700;text-align:left;letter-spacing:.4px}
+.dtbl td{border:1px solid var(--g200);padding:6px 9px;vertical-align:top;font-size:12px;word-break:break-word}
+.dtbl tr:nth-child(even) td{background:var(--g50)}
+.dtbl .lb{background:var(--g100);font-weight:700;color:var(--g600);font-size:11px;white-space:nowrap;width:1px}
+.sigrow{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--g200);border-top:none}
+.sigc{padding:14px;text-align:center;border-right:1px solid var(--g200)}
+.sigc:last-child{border-right:none}
+.sigl{border-top:1.5px solid var(--dark2);margin:24px 10px 5px}
+.doc-ft{background:var(--g50);border-top:1px solid var(--g200);padding:9px 26px;display:flex;justify-content:space-between;font-size:10px;color:var(--g400)}
+
+/* ── RECORDS ── */
+.rcard{background:white;border:1px solid var(--g200);border-radius:var(--rl);padding:12px 15px;margin-bottom:8px;display:flex;align-items:center;gap:11px;box-shadow:var(--sh);transition:box-shadow .15s}
+.rcard:hover{box-shadow:var(--shm)}
+.ricn{width:40px;height:40px;border-radius:var(--rl);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'Poppins',sans-serif;flex-shrink:0}
+.ecrd{background:white;border:1.5px solid var(--g200);border-radius:var(--rl);padding:14px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;transition:all .2s;box-shadow:var(--sh)}
+.ecrd:hover{box-shadow:var(--shm);border-color:var(--red);transform:translateY(-1px)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;padding:11px 17px;border-radius:var(--rl);font-size:13px;font-weight:600;box-shadow:var(--shl);z-index:999;display:flex;align-items:center;gap:7px;transform:translateY(18px);opacity:0;transition:all .22s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.s{background:var(--green);color:white}.toast.e{background:var(--red);color:white}.toast.i{background:var(--blue);color:white}
+
+.info-b{background:var(--blue-l);border:1px solid #C7D7FD;border-radius:var(--rl);padding:12px 15px;font-size:12px;color:var(--blue);line-height:1.7}
+.empty-st{text-align:center;padding:32px 20px;color:var(--g400)}
+.empty-st .ei{font-size:30px;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <img class="tb-logo" id="tb-logo" src="" alt="Kaizen"/>
+  <div class="tb-div"></div>
+  <div><div class="tb-title">Department Review Meetings</div><div class="tb-sub">Weekly / Monthly · Digital Record</div></div>
+  <div class="tb-right">
+    <span class="tb-sind" id="sind">⬤ Ready</span>
+    <button class="btn btn-ghost" onclick="newMtg()">＋ New Meeting</button>
+    <button class="btn btn-red" onclick="quickSave()">💾 Save</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-lc"><img id="hero-logo" src="" alt="Kaizen" style="height:40px"/></div>
+      <div class="hero-tb"><h1>Department Review Meeting</h1><p>Kaizen Group · Weekly / Monthly Performance Review · Digital Recording</p></div>
+      <div class="hero-tags"><span class="htag htag-r">DEPT REVIEW</span><span class="htag htag-d">Kaizen Group</span></div>
+    </div>
+    <div class="sbar">
+      <div class="ss"><strong id="st-dept">—</strong><span>Department</span></div>
+      <div class="ss"><strong id="st-no">—</strong><span>Meeting No.</span></div>
+      <div class="ss"><strong id="st-dt">—</strong><span>Date</span></div>
+      <div class="ss"><strong id="st-freq">Weekly</strong><span>Frequency</span></div>
+      <div class="ss"><strong id="st-pt">0</strong><span>Attendees</span></div>
+      <div class="ss"><strong id="st-pts">0</strong><span>Points discussed</span></div>
+      <div class="ss"><strong id="st-act">0</strong><span>Action items</span></div>
+      <div class="ss"><strong id="st-con">—</strong><span>Conclusion</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- TABS -->
+<div class="tabbar" role="tablist">
+  <button class="tab act" onclick="go('mtg')">🏢 Meeting Info</button>
+  <button class="tab" onclick="go('part')">👥 Attendees <span class="tbadge" id="tc-part">0</span></button>
+  <button class="tab" onclick="go('pts')">💬 Discussion Points <span class="tbadge" id="tc-pts">0</span></button>
+  <button class="tab" onclick="go('doc')">📄 Digital Document</button>
+  <button class="tab" onclick="go('rec')">🗄️ Records &amp; Export <span class="tbadge" id="tc-rec">0</span></button>
+</div>
+
+<div class="wrap">
+
+<!-- ══ MEETING INFO ══ -->
+<div class="panel act" id="panel-mtg">
+  <div class="card">
+    <div class="chdr"><div class="chi r">📅</div><h3>Meeting details</h3></div>
+    <div class="cbody">
+      <div class="fg" style="margin-bottom:14px">
+        <div><label class="fl">Department</label><input id="m-dept" type="text" list="dept-dl" placeholder="e.g. Production, Quality, HR…" oninput="td()" autocomplete="off"/><datalist id="dept-dl"></datalist></div>
+        <div><label class="fl">Meeting number</label><input id="m-no" type="text" placeholder="e.g. PROD-W21-2026" oninput="td()"/></div>
+        <div><label class="fl">Date</label><input id="m-dt" type="date" onchange="td()"/></div>
+        <div><label class="fl">Time</label><input id="m-tm" type="time" onchange="td()"/></div>
+        <div><label class="fl">Venue / location</label><input id="m-vn" type="text" placeholder="e.g. Dept. conference room" oninput="td()"/></div>
+        <div><label class="fl">HOD / Chairperson</label><input id="m-hod" type="text" list="hod-dl" placeholder="Name, designation" oninput="td()" autocomplete="off"/><datalist id="hod-dl"></datalist></div>
+        <div><label class="fl">Organization</label><input id="m-co" type="text" list="co-dl" placeholder="e.g. Kaizen Group" oninput="td()" autocomplete="off"/><datalist id="co-dl"></datalist></div>
+        <div><label class="fl">Document number</label><input id="m-dn" type="text" value="QMS/DRM/F/01" oninput="td()"/></div>
+        <div><label class="fl">Period / week covered</label><input id="m-per" type="text" placeholder="e.g. Week 21, 12–16 May 2026" oninput="td()"/></div>
+        <div><label class="fl">Next meeting date</label><input id="m-nx" type="date" onchange="td()"/></div>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <div><label class="fl" style="margin-bottom:7px">Frequency</label>
+          <div class="seg">
+            <label class="segl sel" id="freq-Weekly"><input type="radio" name="freq" value="Weekly" checked onchange="updSeg('freq',['Weekly','Monthly','Special'])"/>Weekly</label>
+            <label class="segl" id="freq-Monthly"><input type="radio" name="freq" value="Monthly" onchange="updSeg('freq',['Weekly','Monthly','Special'])"/>Monthly</label>
+            <label class="segl" id="freq-Special"><input type="radio" name="freq" value="Special" onchange="updSeg('freq',['Weekly','Monthly','Special'])"/>Special</label>
+          </div>
+        </div>
+        <div><label class="fl" style="margin-bottom:7px">Meeting type</label>
+          <div class="seg">
+            <label class="segl sel" id="mtype-Regular"><input type="radio" name="mtype" value="Regular" checked onchange="updSeg('mtype',['Regular','Additional','Emergency'])"/>Regular</label>
+            <label class="segl" id="mtype-Additional"><input type="radio" name="mtype" value="Additional" onchange="updSeg('mtype',['Regular','Additional','Emergency'])"/>Additional</label>
+            <label class="segl" id="mtype-Emergency"><input type="radio" name="mtype" value="Emergency" onchange="updSeg('mtype',['Regular','Additional','Emergency'])"/>Emergency</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chdr"><div class="chi g">✅</div><h3>Meeting outcome</h3><span class="cs">Overall conclusion &amp; output</span></div>
+    <div class="cbody">
+      <div style="margin-bottom:14px"><label class="fl" style="margin-bottom:7px">Overall conclusion</label>
+        <div class="seg">
+          <label class="segl sel" id="conc-Satisfactory"><input type="radio" name="conc" value="Satisfactory" checked onchange="updSeg('conc',['Satisfactory','Needs Improvement','Unsatisfactory'])"/>✓ Satisfactory</label>
+          <label class="segl" id="conc-Needs Improvement"><input type="radio" name="conc" value="Needs Improvement" onchange="updSeg('conc',['Satisfactory','Needs Improvement','Unsatisfactory'])"/>Needs Improvement</label>
+          <label class="segl" id="conc-Unsatisfactory"><input type="radio" name="conc" value="Unsatisfactory" onchange="updSeg('conc',['Satisfactory','Needs Improvement','Unsatisfactory'])"/>✗ Unsatisfactory</label>
+        </div>
+      </div>
+      <div style="margin-bottom:12px"><label class="fl">Key decisions &amp; output notes</label><textarea id="m-out" rows="3" placeholder="Summarise key decisions, major issues raised, and overall direction from this meeting…" oninput="td()"></textarea></div>
+      <div class="row2">
+        <div><label class="fl">CC to</label><input id="m-cc" type="text" value="Department HOD, Plant Head" oninput="td()"/></div>
+        <div><label class="fl">Additional remarks</label><input id="m-ar" type="text" placeholder="Any additional notes" oninput="td()"/></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ATTENDEES ══ -->
+<div class="panel" id="panel-part">
+  <div class="card">
+    <div class="chdr">
+      <div class="chi b">👥</div><h3>Attendees</h3><span class="cs" id="psub">0 recorded</span>
+      <button class="abt pr" style="margin-left:auto" onclick="addPart()">＋ Add attendee</button>
+    </div>
+    <div>
+      <div class="pthd"><div>SR.</div><div></div><div>NAME</div><div>DESIGNATION</div><div>DEPARTMENT</div><div>ACTIONS</div></div>
+      <div id="plist"></div>
+    </div>
+    <datalist id="desig-dl"></datalist>
+    <datalist id="pdept-dl"></datalist>
+  </div>
+</div>
+
+<!-- ══ DISCUSSION POINTS ══ -->
+<div class="panel" id="panel-pts">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div>
+      <h2 style="font-size:15px;font-weight:700;margin:0">Discussion points</h2>
+      <p style="font-size:12px;color:var(--g600);margin:2px 0 0">Add points as discussed in the actual meeting — no pre-defined items</p>
+    </div>
+    <button class="abt pr" onclick="addPt()">＋ Add discussion point</button>
+  </div>
+
+  <div class="pbarwrap" id="pbar-wrap" style="display:none">
+    <div style="font-size:12px;color:var(--g600);font-weight:500;white-space:nowrap" id="pbar-lbl">0 of 0 completed</div>
+    <div class="pbtrack"><div class="pbfill" id="pbfill" style="width:0%"></div></div>
+    <div style="font-size:13px;font-weight:700;color:var(--green);white-space:nowrap" id="pbar-pct">0%</div>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <span class="bdg bc" id="cnt-c" style="display:none">0 done</span>
+      <span class="bdg bi" id="cnt-i" style="display:none">0 in progress</span>
+      <span class="bdg bo" id="cnt-o" style="display:none">0 open</span>
+    </div>
+  </div>
+
+  <div id="pts-list"></div>
+
+  <div class="empty-st" id="pts-empty">
+    <div class="ei">💬</div>
+    <p style="font-size:13px;margin-bottom:10px">No discussion points yet.</p>
+    <button class="abt pr" onclick="addPt()">＋ Add first discussion point</button>
+  </div>
+</div>
+
+<!-- ══ DIGITAL DOCUMENT ══ -->
+<div class="panel" id="panel-doc">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div><h2 style="font-size:15px;font-weight:700;margin:0">Digital document</h2><p style="font-size:12px;color:var(--g600);margin:2px 0 0">Formatted record — ready to print, sign and file</p></div>
+    <div style="display:flex;gap:7px">
+      <button class="abt" onclick="renderDoc()">🔄 Refresh</button>
+      <button class="abt pr" onclick="doPDF()">🖨️ Print / PDF</button>
+    </div>
+  </div>
+  <div id="doc-content"></div>
+</div>
+
+<!-- ══ RECORDS & EXPORT ══ -->
+<div class="panel" id="panel-rec">
+  <div class="row2" style="margin-bottom:18px">
+    <div class="card" style="margin-bottom:0">
+      <div class="chdr"><div class="chi r">💾</div><h3>Save record</h3></div>
+      <div class="cbody">
+        <p style="font-size:12px;color:var(--g600);margin-bottom:14px;line-height:1.7">Save the current session. Records persist and can be reloaded any time. Department and participant names are remembered for future meetings.</p>
+        <button class="abt pr" style="width:100%;justify-content:center;padding:10px" onclick="quickSave()">💾 Save this meeting as a record</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="chdr"><div class="chi b">📤</div><h3>Export</h3></div>
+      <div class="cbody" style="display:flex;flex-direction:column;gap:8px">
+        <button class="ecrd" onclick="doJSON()"><span style="font-size:20px">{ }</span><div><div style="font-size:13px;font-weight:700;color:var(--dark2)">Export as JSON</div><div style="font-size:11px;color:var(--g600)">Structured data file</div></div></button>
+        <button class="ecrd" onclick="doExcel()"><span style="font-size:20px">📊</span><div><div style="font-size:13px;font-weight:700;color:var(--dark2)">Export as Excel (.xlsx)</div><div style="font-size:11px;color:var(--g600)">Multi-sheet workbook</div></div></button>
+        <button class="ecrd" onclick="doPDF()"><span style="font-size:20px">🖨️</span><div><div style="font-size:13px;font-weight:700;color:var(--dark2)">Print / Export PDF</div><div style="font-size:11px;color:var(--g600)">A4-formatted document</div></div></button>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+    <h3 style="font-size:15px;font-weight:700">Saved records</h3>
+    <span style="font-size:12px;color:var(--g600)" id="rcount">0 records</span>
+  </div>
+  <div id="rec-list"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+const LOGO='data:image/jpeg;base64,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';
+const AVC=[['#DBEAFE','#1D4ED8'],['#D1FAE5','#065F46'],['#FEF3C7','#92400E'],['#FCE7F3','#9D174D'],['#EDE9FE','#5B21B6'],['#CCFBF1','#0F766E']];
+const DEPTS=['Production','Quality','Maintenance','Stores','HR & Admin','Purchase','R&D / NPD','Dispatch','Finance','Safety'];
+let parts=[],nid=1,pts=[],pid=1,dTimer;
+
+function setLogos(){document.getElementById('tb-logo').src=LOGO;document.getElementById('hero-logo').src=LOGO;}
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtDate(d){if(!d)return'—';try{return new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}catch(e){return d;}}
+function fmtDT(s){if(!s)return'';try{const d=new Date(s);return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}catch(e){return s;}}
+function bCls(s){return s==='Completed'?'bc':s==='In Progress'?'bi':s==='N/A'?'bn':'bo';}
+function ini(n){if(!n)return'?';return n.trim().split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,2);}
+let toastT;
+function toast(txt,t,dur=3000){const el=document.getElementById('toast');el.className='toast show '+t;el.textContent=txt;clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),dur);}
+function sind(txt){document.getElementById('sind').textContent='⬤ '+txt;}
+function updStats(){
+  const inf=getInfo(),ps=getSavedParts();
+  document.getElementById('st-dept').textContent=inf.dept||'—';
+  document.getElementById('st-no').textContent=inf.meetNo||'—';
+  document.getElementById('st-dt').textContent=inf.date?fmtDate(inf.date):'—';
+  document.getElementById('st-freq').textContent=inf.freq||'Weekly';
+  document.getElementById('st-pt').textContent=ps.length;
+  document.getElementById('st-pts').textContent=pts.length;
+  document.getElementById('st-act').textContent=pts.filter(p=>p.actionItem&&p.actionItem.trim()).length;
+  document.getElementById('st-con').textContent=inf.conc||'—';
+}
+function go(tab){
+  ['mtg','part','pts','doc','rec'].forEach((t,i)=>{
+    document.getElementById('panel-'+t).classList.toggle('act',t===tab);
+    document.querySelectorAll('.tab')[i].classList.toggle('act',t===tab);
+  });
+  if(tab==='doc')renderDoc();
+  if(tab==='rec')renderRecords();
+}
+function updSeg(name,vals){vals.forEach(v=>{const l=document.getElementById(name+'-'+v);if(l)l.classList.toggle('sel',document.querySelector(`input[name="${name}"][value="${v}"]`)?.checked);});td();}
+function getInfo(){return{
+  dept:document.getElementById('m-dept').value,
+  meetNo:document.getElementById('m-no').value,
+  date:document.getElementById('m-dt').value,
+  time:document.getElementById('m-tm').value,
+  venue:document.getElementById('m-vn').value,
+  hod:document.getElementById('m-hod').value,
+  company:document.getElementById('m-co').value,
+  docNo:document.getElementById('m-dn').value,
+  period:document.getElementById('m-per').value,
+  nextDate:document.getElementById('m-nx').value,
+  freq:document.querySelector('input[name="freq"]:checked')?.value||'Weekly',
+  mtype:document.querySelector('input[name="mtype"]:checked')?.value||'Regular',
+  conc:document.querySelector('input[name="conc"]:checked')?.value||'Satisfactory',
+  output:document.getElementById('m-out').value,
+  cc:document.getElementById('m-cc').value,
+  remarks:document.getElementById('m-ar').value,
+};}
+function setInfo(inf){
+  const map={dept:'m-dept',meetNo:'m-no',date:'m-dt',time:'m-tm',venue:'m-vn',hod:'m-hod',company:'m-co',docNo:'m-dn',period:'m-per',nextDate:'m-nx',output:'m-out',cc:'m-cc',remarks:'m-ar'};
+  Object.entries(map).forEach(([k,id])=>{if(inf[k]!==undefined){const e=document.getElementById(id);if(e)e.value=inf[k];}});
+  ['freq','mtype','conc'].forEach(name=>{const vmap={freq:['Weekly','Monthly','Special'],mtype:['Regular','Additional','Emergency'],conc:['Satisfactory','Needs Improvement','Unsatisfactory']};if(inf[name]){const r=document.querySelector(`input[name="${name}"][value="${inf[name]}"]`);if(r){r.checked=true;updSeg(name,vmap[name]);}}});
+}
+function td(){sind('Unsaved…');clearTimeout(dTimer);dTimer=setTimeout(saveDraft,4000);updStats();}
+function saveDraft(){try{localStorage.setItem('drm-draft',JSON.stringify(collectData()));sind('Auto-saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));}catch(e){}}
+function loadDraft(){try{const r=localStorage.getItem('drm-draft');if(r){applyData(JSON.parse(r));sind('Session restored');}}catch(e){}}
+function collectData(){return{info:getInfo(),participants:getSavedParts().map(({id,editing,...r})=>r),points:pts.map(p=>({...p}))};}
+function getSavedParts(){return parts.map(p=>p.editing?{...p,name:document.getElementById('pn-'+p.id)?.value||p.name,designation:document.getElementById('pd-'+p.id)?.value||p.designation,dept:document.getElementById('pp-'+p.id)?.value||p.dept}:p);}
+function applyData(data){
+  if(data.info){setInfo(data.info);if(data.info.company)saveCoList(data.info.company);if(data.info.dept)saveDeptList(data.info.dept);if(data.info.hod)saveHodList(data.info.hod);}
+  if(data.participants){parts=data.participants.map(p=>({...p,id:nid++,editing:false}));parts.forEach(p=>{if(p.name)savePLib(p.name,p.designation,p.dept);});renderParts();}
+  if(data.points){pts=(data.points||[]).map(p=>({...p}));pid=pts.length?Math.max(...pts.map(p=>p.id))+1:1;renderPts();}
+  updStats();
+}
+
+/* ─── LIBRARIES ─── */
+function getPLib(){try{return JSON.parse(localStorage.getItem('drm-plib')||'[]');}catch(e){return[];}}
+function savePLib(name,desig,dept){if(!name?.trim())return;let lib=getPLib();const ex=lib.findIndex(p=>p.name.toLowerCase()===name.toLowerCase());if(ex>=0){if(desig)lib[ex].designation=desig;if(dept)lib[ex].dept=dept;}else lib.unshift({name:name.trim(),designation:(desig||'').trim(),dept:(dept||'').trim()});localStorage.setItem('drm-plib',JSON.stringify(lib.slice(0,200)));loadDesigDL();loadPDeptDL();}
+function loadDesigDL(){const dl=document.getElementById('desig-dl');if(!dl)return;const lib=getPLib();dl.innerHTML=[...new Set(lib.map(p=>p.designation).filter(Boolean))].map(d=>`<option value="${esc(d)}">`).join('');}
+function loadPDeptDL(){const dl=document.getElementById('pdept-dl');if(!dl)return;const lib=getPLib();dl.innerHTML=[...new Set(lib.map(p=>p.dept).filter(Boolean))].map(d=>`<option value="${esc(d)}">`).join('');}
+function getDeptList(){try{return JSON.parse(localStorage.getItem('drm-depts')||JSON.stringify(DEPTS));}catch(e){return DEPTS;}}
+function saveDeptList(d){if(!d?.trim())return;let list=getDeptList();if(!list.map(x=>x.toLowerCase()).includes(d.toLowerCase())){list.unshift(d.trim());localStorage.setItem('drm-depts',JSON.stringify(list.slice(0,60)));}loadDeptDL();}
+function loadDeptDL(){const dl=document.getElementById('dept-dl');if(!dl)return;dl.innerHTML=getDeptList().map(d=>`<option value="${esc(d)}">`).join('');}
+function getCoList(){try{return JSON.parse(localStorage.getItem('drm-colist')||'[]');}catch(e){return[];}}
+function saveCoList(n){if(!n?.trim())return;let list=getCoList();if(!list.map(x=>x.toLowerCase()).includes(n.toLowerCase())){list.unshift(n.trim());localStorage.setItem('drm-colist',JSON.stringify(list.slice(0,50)));}loadCoDL();}
+function loadCoDL(){const dl=document.getElementById('co-dl');if(!dl)return;dl.innerHTML=getCoList().map(c=>`<option value="${esc(c)}">`).join('');}
+function getHodList(){try{return JSON.parse(localStorage.getItem('drm-hodlist')||'[]');}catch(e){return[];}}
+function saveHodList(n){if(!n?.trim())return;let list=getHodList();if(!list.map(x=>x.toLowerCase()).includes(n.toLowerCase())){list.unshift(n.trim());localStorage.setItem('drm-hodlist',JSON.stringify(list.slice(0,100)));}loadHodDL();}
+function loadHodDL(){const dl=document.getElementById('hod-dl');if(!dl)return;dl.innerHTML=getHodList().map(h=>`<option value="${esc(h)}">`).join('');}
+
+/* ─── PARTICIPANT DROPDOWN ─── */
+function showDD(id,val){
+  const lib=getPLib(),q=(val||'').toLowerCase().trim();
+  const filtered=q?lib.filter(p=>p.name.toLowerCase().includes(q)||p.designation.toLowerCase().includes(q)||p.dept.toLowerCase().includes(q)):lib;
+  const dd=document.getElementById('dd-'+id);if(!dd)return;
+  if(!filtered.length&&!q){dd.classList.remove('open');return;}
+  if(!filtered.length){dd.innerHTML='<div class="dd-empty">No match — press Enter to add as new</div>';dd.classList.add('open');return;}
+  dd.innerHTML=`<div class="dd-hdr">Saved attendees · ${Math.min(filtered.length,10)} found</div>`
+    +filtered.slice(0,10).map((p,i)=>{const[bg,col]=AVC[i%AVC.length];const dn=p.name.replace(/'/g,"\\'"),dd2=(p.designation||'').replace(/'/g,"\\'"),dp=(p.dept||'').replace(/'/g,"\\'");return`<div class="dd-item" onmousedown="pickPart(${id},'${dn}','${dd2}','${dp}')"><div class="dd-av" style="background:${bg};color:${col}">${ini(p.name)}</div><div><div style="font-size:13px;font-weight:600;color:var(--dark2)">${esc(p.name)}</div><div style="font-size:11px;color:var(--g400)">${esc(p.designation)||''}${p.dept?' · '+esc(p.dept):''}</div></div></div>`;}).join('');
+  dd.classList.add('open');
+}
+function pickPart(id,name,desig,dept){const ni=document.getElementById('pn-'+id),di=document.getElementById('pd-'+id),dpi=document.getElementById('pp-'+id);if(ni)ni.value=name;if(di)di.value=desig;if(dpi)dpi.value=dept;document.getElementById('dd-'+id)?.classList.remove('open');}
+function hideDD(id){document.getElementById('dd-'+id)?.classList.remove('open');}
+
+/* ─── PARTICIPANTS ─── */
+function addPart(){parts.push({id:nid++,name:'',designation:'',dept:'',editing:true});renderParts();td();}
+function savePart(id){const p=parts.find(x=>x.id===id);if(!p)return;p.name=document.getElementById('pn-'+id)?.value||'';p.designation=document.getElementById('pd-'+id)?.value||'';p.dept=document.getElementById('pp-'+id)?.value||'';p.editing=false;savePLib(p.name,p.designation,p.dept);renderParts();td();}
+function editPart(id){const p=parts.find(x=>x.id===id);if(p){p.editing=true;renderParts();}}
+function delPart(id){parts=parts.filter(x=>x.id!==id);renderParts();td();}
+function renderParts(){
+  const cnt=parts.length;
+  document.getElementById('tc-part').textContent=cnt;
+  document.getElementById('psub').textContent=cnt+' recorded';
+  document.getElementById('st-pt').textContent=cnt;
+  const l=document.getElementById('plist');
+  if(!cnt){l.innerHTML='<div class="empty-st"><div class="ei">👥</div><p>No attendees yet.</p></div>';return;}
+  l.innerHTML=parts.map((p,i)=>{const[bg,col]=AVC[i%AVC.length];return p.editing?`
+    <div class="prow"><div style="font-size:12px;color:var(--g400);text-align:center">${i+1}</div><div></div>
+    <div class="ddw"><input id="pn-${p.id}" type="text" value="${esc(p.name)}" placeholder="Type or pick from saved…" oninput="showDD(${p.id},this.value)" onfocus="showDD(${p.id},this.value)" onblur="setTimeout(()=>hideDD(${p.id}),180)" onkeydown="if(event.key==='Enter')savePart(${p.id})"/><div id="dd-${p.id}" class="dd"></div></div>
+    <input id="pd-${p.id}" type="text" value="${esc(p.designation)}" placeholder="Designation" list="desig-dl" onkeydown="if(event.key==='Enter')savePart(${p.id})"/>
+    <input id="pp-${p.id}" type="text" value="${esc(p.dept||'')}" placeholder="Department" list="pdept-dl" onkeydown="if(event.key==='Enter')savePart(${p.id})"/>
+    <div style="display:flex;gap:4px"><button class="ib" onclick="savePart(${p.id})">✓</button><button class="ib del" onclick="delPart(${p.id})">✕</button></div></div>`:`
+    <div class="prow"><div style="font-size:12px;color:var(--g400);text-align:center">${i+1}</div>
+    <div class="av" style="background:${bg};color:${col}">${ini(p.name)}</div>
+    <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)||'<span style="color:var(--g400)">—</span>'}</div>
+    <div style="font-size:13px;color:var(--g600);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.designation)||'<span style="color:var(--g400)">—</span>'}</div>
+    <div style="font-size:12px;color:var(--g600);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.dept)||'<span style="color:var(--g400)">—</span>'}</div>
+    <div style="display:flex;gap:4px"><button class="ib" onclick="editPart(${p.id})">✎</button><button class="ib del" onclick="delPart(${p.id})">✕</button></div></div>`;}).join('');
+  const fe=parts.find(p=>p.editing);if(fe)setTimeout(()=>document.getElementById('pn-'+fe.id)?.focus(),40);
+}
+
+/* ─── DISCUSSION POINTS ─── */
+function addPt(){
+  pts.push({id:pid++,topic:'',discussion:'',decision:'',actionItem:'',responsibility:'',targetDate:'',status:'Open'});
+  renderPts();td();
+  // focus the new topic input
+  setTimeout(()=>{const last=pts[pts.length-1];document.getElementById('pt-topic-'+last.id)?.focus();},60);
+}
+function delPt(id){pts=pts.filter(x=>x.id!==id);renderPts();td();}
+function updPt(id,f,v){const p=pts.find(x=>x.id===id);if(p){p[f]=v;updPtsBar();td();}}
+function setPS(id,s){const p=pts.find(x=>x.id===id);if(p){p.status=s;renderPts();td();}}
+function renderPts(){
+  const cnt=pts.length;
+  document.getElementById('tc-pts').textContent=cnt;
+  document.getElementById('pts-empty').style.display=cnt?'none':'block';
+  document.getElementById('pbar-wrap').style.display=cnt?'flex':'none';
+  document.getElementById('st-pts').textContent=cnt;
+  document.getElementById('st-act').textContent=pts.filter(p=>p.actionItem&&p.actionItem.trim()).length;
+  const l=document.getElementById('pts-list');
+  l.innerHTML=pts.map((p,i)=>{
+    const hd=p.discussion?.trim()||p.decision?.trim();
+    return`<div class="dpt${hd?' has':''}">
+      <div class="dpt-hdr">
+        <div class="dpt-num">${i+1}</div>
+        <input id="pt-topic-${p.id}" type="text" value="${esc(p.topic)}" placeholder="Discussion topic / agenda point…" style="flex:1;border:none;background:transparent;font-size:13px;font-weight:600;color:var(--dark2);padding:4px 6px;outline:none" oninput="updPt(${p.id},'topic',this.value)"/>
+        <span class="bdg ${bCls(p.status)}" style="margin-right:8px;flex-shrink:0;font-size:10px">${p.status}</span>
+        <button class="ib del" onclick="delPt(${p.id})" title="Remove point">✕</button>
+      </div>
+      <div class="dpt-body">
+        <div class="dg">
+          <div class="full"><label class="fl">Discussion / observations</label><textarea rows="3" placeholder="What was discussed? Key observations, issues raised, facts presented…" oninput="updPt(${p.id},'discussion',this.value)">${esc(p.discussion)}</textarea></div>
+          <div class="full"><label class="fl">Decision / conclusion</label><textarea rows="2" placeholder="Decision taken or conclusion reached on this point…" oninput="updPt(${p.id},'decision',this.value)">${esc(p.decision)}</textarea></div>
+          <div class="full"><label class="fl">Action item (if any)</label><input type="text" value="${esc(p.actionItem)}" placeholder="Specific action to be taken (leave blank if no action needed)" oninput="updPt(${p.id},'actionItem',this.value)"/></div>
+          <div><label class="fl">Responsibility</label><input type="text" value="${esc(p.responsibility)}" placeholder="Person / team responsible" list="desig-dl" oninput="updPt(${p.id},'responsibility',this.value)"/></div>
+          <div><label class="fl">Target date</label><input type="date" value="${p.targetDate||''}" onchange="updPt(${p.id},'targetDate',this.value)"/></div>
+        </div>
+        <div style="margin-top:4px"><label class="fl" style="margin-bottom:7px">Status</label>
+          <div class="sp-wrap">
+            <button class="sp op${p.status==='Open'?' s':''}" onclick="setPS(${p.id},'Open')">Open</button>
+            <button class="sp ip${p.status==='In Progress'?' s':''}" onclick="setPS(${p.id},'In Progress')">In Progress</button>
+            <button class="sp dn${p.status==='Completed'?' s':''}" onclick="setPS(${p.id},'Completed')">Completed</button>
+            <button class="sp na${p.status==='N/A'?' s':''}" onclick="setPS(${p.id},'N/A')">N/A</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  updPtsBar();
+}
+function updPtsBar(){
+  if(!pts.length){return;}
+  const c=pts.filter(x=>x.status==='Completed').length;
+  const ip=pts.filter(x=>x.status==='In Progress').length;
+  const o=pts.filter(x=>x.status==='Open').length;
+  const n=pts.filter(x=>x.status==='N/A').length;
+  const pct=Math.round((c+n)/pts.length*100);
+  document.getElementById('pbar-lbl').textContent=c+' of '+pts.length+' points completed';
+  document.getElementById('pbar-pct').textContent=pct+'%';
+  document.getElementById('pbfill').style.width=pct+'%';
+  const cc=document.getElementById('cnt-c'),ci=document.getElementById('cnt-i'),co=document.getElementById('cnt-o');
+  cc.textContent=c+' done';cc.style.display=c?'':'none';
+  ci.textContent=ip+' in progress';ci.style.display=ip?'':'none';
+  co.textContent=o+' open';co.style.display=o?'':'none';
+}
+
+/* ─── DIGITAL DOCUMENT ─── */
+function renderDoc(){
+  const inf=getInfo(),ps=getSavedParts();
+  const half=Math.ceil(ps.length/2),left=ps.slice(0,half),right=ps.slice(half);
+  const prows=half>0?Array.from({length:half},(_,i)=>`<tr>
+    <td style="text-align:center;font-weight:700;width:22px">${i+1}</td>
+    <td><b>${esc(left[i]?.name||'')}</b></td><td>${esc(left[i]?.designation||'')}</td><td>${esc(left[i]?.dept||'')}</td><td style="width:48px"></td>
+    <td style="text-align:center;font-weight:700;width:22px">${right[i]?half+i+1:''}</td>
+    <td><b>${esc(right[i]?.name||'')}</b></td><td>${esc(right[i]?.designation||'')}</td><td>${esc(right[i]?.dept||'')}</td><td style="width:48px"></td>
+  </tr>`).join(''):`<tr><td colspan="10" style="text-align:center;color:var(--g400);padding:14px">No attendees recorded</td></tr>`;
+
+  const hasActions=pts.some(p=>p.actionItem&&p.actionItem.trim());
+  const ptrows=pts.length?pts.map((p,i)=>{
+    const sc=p.status==='Completed'?'background:#D1FAE5;color:#065F46':p.status==='In Progress'?'background:#FEF3C7;color:#92400E':p.status==='N/A'?'background:#F4F4F8;color:#6B6B80':'background:#FFEBEB;color:#DA1E28';
+    return`<tr>
+      <td style="text-align:center;font-weight:700;width:24px">${i+1}</td>
+      <td><b style="font-size:12px">${esc(p.topic)||'<em style="color:#9B9BAA">No topic set</em>'}</b></td>
+      <td>${esc(p.discussion)||'<span style="color:var(--g400)">—</span>'}</td>
+      <td>${esc(p.decision)||'<span style="color:var(--g400)">—</span>'}</td>
+      <td style="font-size:11px">${esc(p.responsibility)||'—'}</td>
+      <td style="font-size:11px;white-space:nowrap">${p.targetDate?fmtDate(p.targetDate):'—'}</td>
+      <td><span style="${sc};padding:3px 6px;border-radius:3px;font-size:10px;font-weight:700">${p.status}</span></td>
+    </tr>`;}).join(''):`<tr><td colspan="7" style="text-align:center;color:var(--g400);padding:14px">No discussion points recorded</td></tr>`;
+
+  const actpts=pts.filter(p=>p.actionItem&&p.actionItem.trim());
+  const actrows=actpts.length?actpts.map((p,i)=>{
+    const sc=p.status==='Completed'?'background:#D1FAE5;color:#065F46':p.status==='In Progress'?'background:#FEF3C7;color:#92400E':'background:#FFEBEB;color:#DA1E28';
+    return`<tr>
+      <td style="text-align:center;font-weight:700;width:24px">${i+1}</td>
+      <td><b style="font-size:12px">${esc(p.actionItem)}</b></td>
+      <td style="font-size:11px;color:var(--g600)">${esc(p.topic)||'—'}</td>
+      <td style="font-size:12px">${esc(p.responsibility)||'—'}</td>
+      <td style="font-size:11px;white-space:nowrap">${p.targetDate?fmtDate(p.targetDate):'—'}</td>
+      <td><span style="${sc};padding:3px 6px;border-radius:3px;font-size:10px;font-weight:700">${p.status}</span></td>
+    </tr>`;}).join(''):'';
+
+  const cc=inf.conc==='Satisfactory'?'#065F46':inf.conc==='Needs Improvement'?'#B45309':'#DA1E28';
+  const cbg=inf.conc==='Satisfactory'?'#D1FAE5':inf.conc==='Needs Improvement'?'#FEF3C7':'#FFEBEB';
+
+  document.getElementById('doc-content').innerHTML=`
+  <div class="docwrap">
+    <div class="doc-hdr">
+      <div class="doc-hdr-l">
+        <div class="doc-hdr-logo"><img src="${LOGO}" alt="Kaizen" style="height:34px"/></div>
+        <div><div class="doc-org">${esc(inf.company)||'Kaizen Group'}</div>
+        <div class="doc-std">DEPARTMENT REVIEW MEETING · ${(inf.freq||'WEEKLY').toUpperCase()} · ${(inf.dept||'DEPARTMENT').toUpperCase()}</div></div>
+      </div>
+      <div class="doc-meta"><div>Doc No<strong>${esc(inf.docNo)}</strong></div><div style="margin-top:5px">Mtg No<strong>${esc(inf.meetNo)||'—'}</strong></div><div>Period: <span style="color:white">${esc(inf.period)||'—'}</span></div></div>
+    </div>
+    <div class="doc-band">
+      <h2>${(inf.freq||'Weekly').toUpperCase()} DEPARTMENT REVIEW MEETING — ${(inf.dept||'DEPARTMENT').toUpperCase()}</h2>
+      <p style="font-size:11px;color:var(--g600);margin-top:4px">Conclusion: <strong style="color:${cc};background:${cbg};padding:2px 10px;border-radius:4px">${esc(inf.conc)}</strong></p>
+    </div>
+    <div class="doc-cnt">
+      <div class="dsec">📅 Meeting details</div>
+      <table class="dtbl" style="margin-bottom:0"><tbody>
+        <tr><td class="lb">Department</td><td><b>${esc(inf.dept)||'—'}</b></td><td class="lb">Date</td><td><b>${fmtDate(inf.date)}</b></td><td class="lb">Time</td><td>${esc(inf.time)||'—'}</td></tr>
+        <tr><td class="lb">Frequency</td><td>${esc(inf.freq)||'—'}</td><td class="lb">Period</td><td><b>${esc(inf.period)||'—'}</b></td><td class="lb">Next Meeting</td><td>${fmtDate(inf.nextDate)}</td></tr>
+        <tr><td class="lb">Venue</td><td>${esc(inf.venue)||'—'}</td><td class="lb">HOD / Chair</td><td colspan="3"><b>${esc(inf.hod)||'—'}</b></td></tr>
+      </tbody></table>
+
+      <div class="dsec">👥 Attendees</div>
+      <table class="dtbl"><thead><tr>
+        <th width="3%">Sr.</th><th width="18%">Name</th><th width="14%">Designation</th><th width="8%">Dept</th><th width="7%">Sign</th>
+        <th width="3%">Sr.</th><th width="18%">Name</th><th width="14%">Designation</th><th width="8%">Dept</th><th width="7%">Sign</th>
+      </tr></thead><tbody>${prows}</tbody></table>
+
+      <div class="dsec">💬 Discussion points</div>
+      <table class="dtbl"><thead><tr>
+        <th width="3%">#</th><th width="16%">Topic</th><th width="27%">Discussion / observations</th><th width="24%">Decision / conclusion</th>
+        <th width="11%">Responsibility</th><th width="9%">Target date</th><th width="7%">Status</th>
+      </tr></thead><tbody>${ptrows}</tbody></table>
+
+      ${actpts.length?`<div class="dsec">⚡ Action items summary</div>
+      <table class="dtbl"><thead><tr>
+        <th width="3%">#</th><th width="32%">Action item</th><th width="22%">Related topic</th>
+        <th width="16%">Responsibility</th><th width="11%">Target date</th><th width="9%">Status</th>
+      </tr></thead><tbody>${actrows}</tbody></table>`:''}
+
+      ${inf.output?`<div class="dsec">✅ Key decisions &amp; output</div>
+      <div style="border:1px solid var(--g200);border-top:none;padding:10px 13px;font-size:12px;line-height:1.8;white-space:pre-wrap;background:white">${esc(inf.output)}</div>`:''}
+
+      <div class="dsec">✍️ Signatures</div>
+      <div class="sigrow">
+        <div class="sigc"><div style="font-size:12px;font-weight:700">Prepared by</div><div style="font-size:11px;color:var(--g600);margin-top:2px">Meeting Secretary / MR</div><div class="sigl"></div><div style="font-size:10px;color:var(--g400)">Signature &amp; date</div></div>
+        <div class="sigc"><div style="font-size:12px;font-weight:700">Reviewed by</div><div style="font-size:11px;color:var(--g600);margin-top:2px">HOD — ${esc(inf.dept||'Department')}</div><div class="sigl"></div><div style="font-size:10px;color:var(--g400)">Signature &amp; date</div></div>
+        <div class="sigc"><div style="font-size:12px;font-weight:700">Acknowledged by</div><div style="font-size:11px;color:var(--g600);margin-top:2px">Plant Head / Management</div><div class="sigl"></div><div style="font-size:10px;color:var(--g400)">Signature &amp; date</div></div>
+      </div>
+    </div>
+    <div class="doc-ft">
+      <span>CC to: ${esc(inf.cc)||'All departments'}${inf.remarks?' · '+esc(inf.remarks):''}</span>
+      <span>Form No: ${esc(inf.docNo)} · ${esc(inf.company)||'Kaizen Group'} · Generated: ${fmtDate(new Date().toISOString().slice(0,10))}</span>
+    </div>
+  </div>`;
+}
+
+/* ─── SAVE / LOAD / DELETE ─── */
+function quickSave(){
+  const inf=getInfo();saveCoList(inf.company);saveDeptList(inf.dept);saveHodList(inf.hod);
+  const name=[inf.dept,inf.freq,inf.date?fmtDate(inf.date):'',inf.meetNo].filter(Boolean).join(' · ')||'Unnamed Meeting';
+  try{
+    const data=collectData(),id='drm-'+Date.now();
+    let recs=[];try{recs=JSON.parse(localStorage.getItem('drm-records')||'[]');}catch(e){}
+    recs.unshift({id,name,dept:inf.dept,meetNo:inf.meetNo,date:inf.date,freq:inf.freq,savedAt:new Date().toISOString()});
+    localStorage.setItem('drm-records',JSON.stringify(recs.slice(0,60)));
+    localStorage.setItem('drm-data-'+id,JSON.stringify(data));
+    toast('✓ Saved: '+name,'s');sind('Saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
+    renderRecords();
+  }catch(e){toast('✕ Save failed','e');}
+}
+function loadRecord(id){try{const r=localStorage.getItem('drm-data-'+id);if(r){applyData(JSON.parse(r));toast('✓ Record loaded','s');go('mtg');}}catch(e){toast('✕ Load failed','e');}}
+function deleteRecord(id){try{let recs=JSON.parse(localStorage.getItem('drm-records')||'[]');localStorage.setItem('drm-records',JSON.stringify(recs.filter(x=>x.id!==id)));localStorage.removeItem('drm-data-'+id);toast('Record deleted','i');renderRecords();}catch(e){}}
+function renderRecords(){
+  let recs=[];try{recs=JSON.parse(localStorage.getItem('drm-records')||'[]');}catch(e){}
+  document.getElementById('tc-rec').textContent=recs.length;
+  document.getElementById('rcount').textContent=recs.length+' record'+(recs.length===1?'':'s');
+  const cont=document.getElementById('rec-list');
+  if(!recs.length){cont.innerHTML='<div class="empty-st" style="background:white;border:1px solid var(--g200);border-radius:var(--rl);padding:32px"><div class="ei">🗄️</div><p>No saved records yet.</p></div>';return;}
+  cont.innerHTML=recs.map((r,i)=>{const[bg,col]=AVC[i%AVC.length];return`<div class="rcard">
+    <div class="ricn" style="background:${bg};color:${col}">${r.dept?r.dept.slice(0,4).toUpperCase():'DRM'}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:700;color:var(--dark2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px">${esc(r.name)}</div>
+      <div style="font-size:11px;color:var(--g400)">🕐 Saved ${fmtDT(r.savedAt)}</div>
+    </div>
+    <button class="abt" onclick="loadRecord('${r.id}')">📂 Load</button>
+    <button class="abt" style="color:var(--red);border-color:var(--red-m)" onclick="deleteRecord('${r.id}')">✕</button>
+  </div>`;}).join('');
+}
+
+/* ─── NEW MEETING ─── */
+function newMtg(){
+  ['m-dept','m-no','m-vn','m-hod','m-out','m-ar','m-per'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  ['m-dt','m-tm','m-nx'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('m-dn').value='QMS/DRM/F/01';
+  document.getElementById('m-cc').value='Department HOD, Plant Head';
+  document.getElementById('m-co').value='Kaizen Group';
+  ['freq','mtype','conc'].forEach(name=>{const dmap={freq:'Weekly',mtype:'Regular',conc:'Satisfactory'};const vmap={freq:['Weekly','Monthly','Special'],mtype:['Regular','Additional','Emergency'],conc:['Satisfactory','Needs Improvement','Unsatisfactory']};const r=document.querySelector(`input[name="${name}"][value="${dmap[name]}"]`);if(r){r.checked=true;updSeg(name,vmap[name]);}});
+  parts=[];nid=1;renderParts();
+  pts=[];pid=1;renderPts();
+  toast('ℹ New meeting started','i');sind('New — unsaved');updStats();go('mtg');
+}
+
+/* ─── EXPORTS ─── */
+function doJSON(){
+  const inf=getInfo(),d={meetingInfo:inf,participants:getSavedParts().map(({id,editing,...r})=>r),discussionPoints:pts,exportedAt:new Date().toISOString()};
+  const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download='DRM_'+(inf.dept||'record')+'_'+(inf.date||'draft')+'.json';a.click();URL.revokeObjectURL(u);
+}
+function doExcel(){
+  if(!window.XLSX){toast('Excel library loading, try again','e');return;}
+  const inf=getInfo(),ps=getSavedParts(),wb=XLSX.utils.book_new();
+  const ws1=XLSX.utils.aoa_to_sheet([['DEPARTMENT REVIEW MEETING'],[inf.company||'Kaizen Group'],[],['Field','Value'],['Department',inf.dept],['Meeting No',inf.meetNo],['Date',inf.date],['Time',inf.time],['Frequency',inf.freq],['Meeting Type',inf.mtype],['Period',inf.period],['Venue',inf.venue],['HOD / Chair',inf.hod],['Conclusion',inf.conc],['Document No',inf.docNo],['Next Meeting',inf.nextDate],['Key Decisions',inf.output],['CC To',inf.cc],['Remarks',inf.remarks],['Generated',new Date().toLocaleString()]]);
+  ws1['!cols']=[{wch:26},{wch:50}];XLSX.utils.book_append_sheet(wb,ws1,'Meeting Info');
+  const ws2=XLSX.utils.aoa_to_sheet([['ATTENDEES'],[],['Sr.','Name','Designation','Department','Signature'],...ps.map((p,i)=>[i+1,p.name,p.designation,p.dept||'',''])]);
+  ws2['!cols']=[{wch:5},{wch:28},{wch:26},{wch:18},{wch:14}];XLSX.utils.book_append_sheet(wb,ws2,'Attendees');
+  const ws3=XLSX.utils.aoa_to_sheet([['DISCUSSION POINTS'],[],['#','Topic','Discussion / Observations','Decision / Conclusion','Action Item','Responsibility','Target Date','Status'],...pts.map((p,i)=>[i+1,p.topic,p.discussion,p.decision,p.actionItem,p.responsibility,p.targetDate,p.status])]);
+  ws3['!cols']=[{wch:4},{wch:22},{wch:36},{wch:30},{wch:28},{wch:18},{wch:13},{wch:13}];XLSX.utils.book_append_sheet(wb,ws3,'Discussion Points');
+  const actpts=pts.filter(p=>p.actionItem&&p.actionItem.trim());
+  if(actpts.length){const ws4=XLSX.utils.aoa_to_sheet([['ACTION ITEMS'],[],['#','Action Item','Related Topic','Responsibility','Target Date','Status'],...actpts.map((p,i)=>[i+1,p.actionItem,p.topic,p.responsibility,p.targetDate,p.status])]);ws4['!cols']=[{wch:4},{wch:36},{wch:22},{wch:18},{wch:13},{wch:13}];XLSX.utils.book_append_sheet(wb,ws4,'Action Items');}
+  XLSX.writeFile(wb,'DRM_'+(inf.dept||'record')+'_'+(inf.date||'draft')+'.xlsx');
+}
+function doPDF(){
+  const inf=getInfo(),ps=getSavedParts();
+  const half=Math.ceil(ps.length/2),left=ps.slice(0,half),right=ps.slice(half);
+  const prows=half>0?Array.from({length:half},(_,i)=>`<tr><td>${i+1}</td><td><b>${esc(left[i]?.name||'')}</b></td><td>${esc(left[i]?.designation||'')}</td><td>${esc(left[i]?.dept||'')}</td><td></td><td>${right[i]?half+i+1:''}</td><td><b>${esc(right[i]?.name||'')}</b></td><td>${esc(right[i]?.designation||'')}</td><td>${esc(right[i]?.dept||'')}</td><td></td></tr>`).join(''):`<tr><td colspan="10" style="text-align:center;color:#9B9BAA">No attendees</td></tr>`;
+  const ptrows=pts.length?pts.map((p,i)=>{const sc=p.status==='Completed'?'#D1FAE5;color:#065F46':p.status==='In Progress'?'#FEF3C7;color:#92400E':p.status==='N/A'?'#F4F4F8;color:#6B6B80':'#FFEBEB;color:#DA1E28';return`<tr><td style="text-align:center">${i+1}</td><td><b>${esc(p.topic)||'—'}</b></td><td>${esc(p.discussion)||'—'}</td><td>${esc(p.decision)||'—'}</td><td>${esc(p.responsibility)||'—'}</td><td>${p.targetDate?fmtDate(p.targetDate):'—'}</td><td><span style="background:${sc};padding:2px 5px;border-radius:2px;font-size:7px;font-weight:bold">${p.status}</span></td></tr>`;}).join(''):`<tr><td colspan="7" style="text-align:center;color:#9B9BAA">No discussion points</td></tr>`;
+  const actpts=pts.filter(p=>p.actionItem&&p.actionItem.trim());
+  const actrows=actpts.map((p,i)=>{const sc=p.status==='Completed'?'#D1FAE5;color:#065F46':p.status==='In Progress'?'#FEF3C7;color:#92400E':'#FFEBEB;color:#DA1E28';return`<tr><td>${i+1}</td><td><b>${esc(p.actionItem)}</b></td><td style="font-size:7px">${esc(p.topic)||'—'}</td><td>${esc(p.responsibility)||'—'}</td><td>${p.targetDate?fmtDate(p.targetDate):'—'}</td><td><span style="background:${sc};padding:1px 4px;border-radius:2px;font-size:7px;font-weight:bold">${p.status}</span></td></tr>`;}).join('');
+  const cc=inf.conc==='Satisfactory'?'#065F46':inf.conc==='Needs Improvement'?'#B45309':'#DA1E28';
+  // Convert base64 logo to blob URL so it renders in print windows
+  let logoBlobUrl=LOGO;
+  try{
+    const b64=LOGO.split(',')[1];
+    const byteStr=atob(b64);
+    const ab=new ArrayBuffer(byteStr.length);
+    const ia=new Uint8Array(ab);
+    for(let i=0;i<byteStr.length;i++)ia[i]=byteStr.charCodeAt(i);
+    const blob=new Blob([ab],{type:'image/jpeg'});
+    logoBlobUrl=URL.createObjectURL(blob);
+  }catch(e){}
+  const w=window.open('','_blank','width=1000,height=720');if(!w)return;
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"/><title>DRM — ${esc(inf.dept)}</title>
+<style>body{font-family:Arial,sans-serif;font-size:9px;margin:10mm;color:#000}.mhdr{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#1A1A2E,#2D2D3F);color:white;padding:13px 17px;border-bottom:4px solid #DA1E28;border-radius:4px 4px 0 0}.logo-card{background:white;border-radius:8px;padding:7px 10px;flex-shrink:0;display:flex;align-items:center}.mhdr-mid{flex:1;min-width:0}.co{font-size:14px;font-weight:bold;letter-spacing:-.1px}.sub{font-size:8px;color:rgba(255,255,255,.5);margin-top:2px;letter-spacing:.5px}.meta{text-align:right;font-size:8px;color:rgba(255,255,255,.55);flex-shrink:0}.meta strong{color:white;font-size:11px;display:block;margin-top:1px}.tband{text-align:center;background:#F4F4F8;padding:8px;border:1px solid #E8E8F0;margin-bottom:8px}h1{font-size:13px;font-weight:bold;margin:3px 0 1px}table{width:100%;border-collapse:collapse;margin-bottom:9px}th{background:#2D2D3F;color:white;padding:4px 7px;font-size:8px;text-align:left}td{border:.5px solid #ccc;padding:3px 6px;vertical-align:top;font-size:8px}.lb{font-weight:bold;background:#F4F4F8;color:#4A4A5C;white-space:nowrap;width:1px}tr:nth-child(even) td:not(.lb){background:#FAFAFC}h2{font-size:9px;background:#2D2D3F;color:white;padding:4px 8px;margin:9px 0 0;border-radius:3px 3px 0 0}.sigs{display:flex;gap:10px;margin-top:14px}.sig{text-align:center;flex:1;border:1px solid #ccc;padding:9px;border-radius:3px}.sigline{border-top:1px solid #000;margin:22px 8px 4px}.ft{display:flex;justify-content:space-between;margin-top:8px;font-size:7px;color:#9B9BAA;border-top:.5px solid #E8E8F0;padding-top:5px}.logo-card{page-break-inside:avoid}.logo-card img{max-height:36px!important;width:auto!important}@media print{body{margin:8mm}@page{size:A4;margin:8mm}.logo-card img{max-height:36px!important;height:36px!important;width:auto!important}}</style></head><body>
+<div class="mhdr"><div class="logo-card"><img src="${logoBlobUrl}" alt="Logo" style="height:36px;width:auto;display:block"/></div><div class="mhdr-mid"><div class="co">${esc(inf.company)||'Kaizen Group'}</div><div class="sub">DEPARTMENT REVIEW MEETING · ${(inf.freq||'WEEKLY').toUpperCase()} · ${(inf.dept||'').toUpperCase()}</div></div><div class="meta"><div>Doc No<strong>${esc(inf.docNo)}</strong></div><div>Mtg No<strong>${esc(inf.meetNo)||'—'}</strong></div><div>Period: <span style="color:rgba(255,255,255,.85)">${esc(inf.period)||'—'}</span></div></div></div><div class="meta"><div>Doc No<strong>${esc(inf.docNo)}</strong></div><div>Mtg No<strong>${esc(inf.meetNo)||'—'}</strong></div></div></div>
+<div class="tband"><h1>${(inf.freq||'Weekly').toUpperCase()} DEPARTMENT REVIEW MEETING — ${(inf.dept||'DEPARTMENT').toUpperCase()}</h1><p style="font-size:8px;color:#555">Conclusion: <strong style="color:${cc}">${esc(inf.conc)}</strong> &nbsp;|&nbsp; Period: ${esc(inf.period)||'—'}</p></div>
+<table><tbody><tr><td class="lb">Department</td><td><b>${esc(inf.dept)||'—'}</b></td><td class="lb">Date</td><td><b>${fmtDate(inf.date)}</b></td><td class="lb">Time</td><td>${esc(inf.time)||'—'}</td></tr><tr><td class="lb">Frequency</td><td>${esc(inf.freq)||'—'}</td><td class="lb">Venue</td><td>${esc(inf.venue)||'—'}</td><td class="lb">HOD</td><td><b>${esc(inf.hod)||'—'}</b></td></tr></tbody></table>
+<h2>Attendees</h2><table><thead><tr><th width="3%">Sr.</th><th width="20%">Name</th><th width="16%">Designation</th><th width="9%">Dept</th><th width="6%">Sign</th><th width="3%">Sr.</th><th width="20%">Name</th><th width="16%">Designation</th><th width="9%">Dept</th><th width="6%">Sign</th></tr></thead><tbody>${prows}</tbody></table>
+<h2>Discussion Points</h2><table><thead><tr><th width="3%">#</th><th width="16%">Topic</th><th width="27%">Discussion / Observations</th><th width="24%">Decision / Conclusion</th><th width="11%">Responsibility</th><th width="9%">Target Date</th><th width="7%">Status</th></tr></thead><tbody>${ptrows}</tbody></table>
+${actpts.length?`<h2>Action Items Summary</h2><table><thead><tr><th width="3%">#</th><th width="34%">Action Item</th><th width="22%">Related Topic</th><th width="16%">Responsibility</th><th width="11%">Target Date</th><th width="9%">Status</th></tr></thead><tbody>${actrows}</tbody></table>`:''}
+${inf.output?`<h2>Key Decisions &amp; Output</h2><div style="border:.5px solid #ccc;border-top:none;padding:7px;margin-bottom:9px;white-space:pre-wrap;font-size:8px">${esc(inf.output)}</div>`:''}
+<div class="sigs"><div class="sig"><b>Prepared by</b><div class="sigline"></div><span style="font-size:7px;color:#9B9BAA">Meeting Secretary · Signature &amp; date</span></div><div class="sig"><b>HOD — ${esc(inf.dept||'Dept')}</b><div class="sigline"></div><span style="font-size:7px;color:#9B9BAA">Signature &amp; date</span></div><div class="sig"><b>Acknowledged by</b><div class="sigline"></div><span style="font-size:7px;color:#9B9BAA">Plant Head · Signature &amp; date</span></div></div>
+<div class="ft"><span>CC to: ${esc(inf.cc)||'All departments'}${inf.remarks?' · '+esc(inf.remarks):''}</span><span>Form: ${esc(inf.docNo)} · ${esc(inf.company)||'Kaizen Group'} · ${new Date().toLocaleString()}</span></div>
+</body></html>`);w.document.close();
+  // Print after logo image fully loads (or after 2s fallback)
+  const img=w.document.querySelector('img');
+  if(img){
+    let printed=false;
+    const doPrint=()=>{if(!printed){printed=true;w.print();}};
+    img.onload=()=>setTimeout(doPrint,200);
+    img.onerror=()=>setTimeout(doPrint,200);
+    setTimeout(doPrint,2000);
+  }else{setTimeout(()=>w.print(),400);}
+}
+
+/* ─── INIT ─── */
+setLogos();renderParts();renderPts();renderRecords();
+loadDeptDL();loadCoDL();loadHodDL();loadDesigDL();loadPDeptDL();
+loadDraft();updStats();
+document.getElementById('m-co').value=document.getElementById('m-co').value||'Kaizen Group';
+</script>
+</body></html>
